@@ -291,60 +291,36 @@
   gap: 25px;
 }
 
-.owner-stamp {
-  position: relative;
-  width: 126px;
-  height: 126px;
-  flex: 0 0 126px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  border: 3px double #006ec1;
-  border-radius: 50%;
-  color: #004481;
-  background: radial-gradient(circle, #fff 54%, #edf8fc 55%);
-  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px #86d1ec;
-  transform: rotate(-4deg);
-  letter-spacing: .04em;
+.payment-owner {
+  max-width: 330px;
+  padding: 11px 0 11px 16px;
+  border-left: 3px solid #00a9e0;
 }
 
-.owner-stamp::before,
-.owner-stamp::after {
-  content: '•';
-  position: absolute;
-  top: 51px;
-  color: #00a9e0;
-  font-size: 17px;
+.payment-owner small,
+.payment-owner span,
+.payment-owner strong {
+  display: block;
 }
 
-.owner-stamp::before { left: 10px; }
-.owner-stamp::after { right: 10px; }
-
-.stamp-flower {
-  color: #00a9e0;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.owner-stamp .stamp-owner {
-  margin: 2px 0;
-  font-size: 10px;
-  line-height: 1.15;
-  text-align: center;
-  letter-spacing: .02em;
-}
-
-.owner-stamp small,
-.stamp-brand {
-  font-size: 8px;
+.payment-owner small {
+  margin-bottom: 4px;
+  color: #718096;
+  font-size: 9px;
   font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.payment-owner strong {
+  color: #004481;
+  font-size: 14px;
   line-height: 1.3;
 }
 
-.stamp-brand {
+.payment-owner span {
   margin-top: 3px;
-  color: #0077b7;
+  color: #60758a;
+  font-size: 11px;
 }
 
 .receipt-footer p {
@@ -444,7 +420,7 @@
     border-bottom: 1px solid #e8edf3;
   }
 
-  .owner-stamp {
+  .payment-owner {
     margin-top: 20px;
   }
 
