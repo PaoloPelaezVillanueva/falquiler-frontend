@@ -8,7 +8,7 @@ import { GastoService } from '../../core/services/gasto';
 import { ReciboClienteService } from '../../core/services/recibo-cliente';
 import { ReciboCliente } from '../../models/recibo-cliente';
 
-@Component({selector:'app-dashboard',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./dashboard.html',styleUrl:'./dashboard.css'})
+@Component({selector:'app-dashboard',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./dashboard.html',styleUrls:['./dashboard.css','./dashboard-robot.css']})
 export class Dashboard implements OnInit {
   hoy = new Date(); clientes=0; alquileresActivos=0; pagosHoy=0; recaudadoMes=0; pendientes=0; gastosMes=0; ultimosPagos:ReciboCliente[]=[];
   readonly periodoActual = new Date().toISOString().slice(0,7);

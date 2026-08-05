@@ -1,0 +1,226 @@
+.robot-quick {
+  overflow: hidden;
+}
+
+.robot-guide {
+  min-height: 154px;
+  padding: 18px 22px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 169, 224, .14), transparent 30%),
+    linear-gradient(135deg, #f3faff, #ffffff);
+  border-bottom: 1px solid #e3edf5;
+}
+
+.dashboard-robot {
+  position: relative;
+  width: 98px;
+  height: 116px;
+  flex: 0 0 98px;
+  transform-origin: 50% 90%;
+  animation: robot-dance 1.35s ease-in-out infinite alternate;
+  filter: drop-shadow(0 9px 8px rgba(0, 68, 129, .18));
+}
+
+.robot-antenna {
+  position: absolute;
+  top: 0;
+  left: 47px;
+  width: 4px;
+  height: 15px;
+  border-radius: 5px;
+  background: #00539c;
+}
+
+.robot-antenna::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #00a9e0;
+  box-shadow: 0 0 0 2px #0078b8, 0 0 12px rgba(0, 169, 224, .6);
+}
+
+.robot-head {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  width: 68px;
+  height: 50px;
+  border: 4px solid #006ec1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #082d58, #00539c);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+  z-index: 3;
+}
+
+.robot-eye {
+  position: absolute;
+  top: 16px;
+  width: 9px;
+  height: 7px;
+  border-radius: 8px 8px 3px 3px;
+  background: #7fe4ff;
+  box-shadow: 0 0 8px rgba(127, 228, 255, .8);
+  animation: robot-blink 4s infinite;
+}
+
+.robot-eye.left { left: 15px; }
+.robot-eye.right { right: 15px; }
+
+.robot-smile {
+  position: absolute;
+  left: 26px;
+  bottom: 9px;
+  width: 11px;
+  height: 6px;
+  border-right: 2px solid #7fe4ff;
+  border-bottom: 2px solid #7fe4ff;
+  border-left: 2px solid #7fe4ff;
+  border-radius: 0 0 9px 9px;
+}
+
+.robot-body {
+  position: absolute;
+  top: 62px;
+  left: 24px;
+  width: 50px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #006ec1;
+  border-radius: 12px 12px 17px 17px;
+  color: #dff8ff;
+  background: linear-gradient(145deg, #087bc1, #004481);
+  font-size: 18px;
+  z-index: 2;
+}
+
+.robot-arm,
+.robot-leg {
+  position: absolute;
+  border-radius: 10px;
+  background: linear-gradient(#00a9e0, #006ec1);
+}
+
+.robot-arm {
+  top: 68px;
+  width: 12px;
+  height: 36px;
+  transform-origin: 50% 4px;
+}
+
+.robot-arm.left { left: 12px; animation: arm-left .7s ease-in-out infinite alternate; }
+.robot-arm.right { right: 12px; animation: arm-right .7s ease-in-out infinite alternate; }
+.robot-leg { top: 96px; width: 13px; height: 20px; }
+.robot-leg.left { left: 29px; transform: rotate(8deg); }
+.robot-leg.right { right: 29px; transform: rotate(-8deg); }
+
+.robot-message {
+  position: relative;
+  max-width: 220px;
+  padding: 14px 17px;
+  border: 1px solid #cfe5f2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(7, 33, 70, .08);
+}
+
+.robot-message::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 38px;
+  width: 17px;
+  height: 17px;
+  border-bottom: 1px solid #cfe5f2;
+  border-left: 1px solid #cfe5f2;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.robot-message-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #0079b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.robot-message h2 {
+  padding: 0;
+  margin: 0 0 3px;
+  color: #072146;
+  font-size: 21px;
+}
+
+.robot-message p {
+  margin: 0;
+  color: #62778a;
+  font-size: 14px;
+}
+
+.quick-options a {
+  min-height: 67px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.quick-options a:hover {
+  transform: translateX(3px);
+}
+
+@keyframes robot-dance {
+  0% { transform: translateY(1px) rotate(-5deg); }
+  55% { transform: translateY(-7px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(5deg); }
+}
+
+@keyframes arm-left {
+  from { transform: rotate(25deg); }
+  to { transform: rotate(-38deg); }
+}
+
+@keyframes arm-right {
+  from { transform: rotate(-42deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes robot-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(.15); }
+}
+
+@media (max-width: 520px) {
+  .robot-guide {
+    min-height: 138px;
+    padding: 14px 16px 10px;
+    gap: 15px;
+  }
+
+  .dashboard-robot {
+    transform: scale(.88);
+    margin: -4px -7px;
+  }
+
+  .robot-message {
+    padding: 12px 14px;
+  }
+
+  .robot-message h2 { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-robot,
+  .robot-arm,
+  .robot-eye {
+    animation: none;
+  }
+}
