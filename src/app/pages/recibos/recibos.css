@@ -291,13 +291,58 @@
   gap: 25px;
 }
 
-.signature-line {
-  width: 210px;
-  padding-top: 8px;
-  border-top: 1px solid #8c99aa;
-  color: #718096;
-  font-size: 12px;
-  text-align: center;
+.owner-stamp {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 3px double #006ec1;
+  border-radius: 50%;
+  color: #004481;
+  background: radial-gradient(circle, #fff 54%, #edf8fc 55%);
+  box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6px #86d1ec;
+  transform: rotate(-4deg);
+  letter-spacing: .04em;
+}
+
+.owner-stamp::before,
+.owner-stamp::after {
+  content: '•';
+  position: absolute;
+  top: 44px;
+  color: #00a9e0;
+  font-size: 18px;
+}
+
+.owner-stamp::before { left: 10px; }
+.owner-stamp::after { right: 10px; }
+
+.stamp-flower {
+  color: #00a9e0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.owner-stamp strong {
+  margin: 2px 0;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.owner-stamp small,
+.stamp-brand {
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stamp-brand {
+  margin-top: 3px;
+  color: #0077b7;
 }
 
 .receipt-footer p {
@@ -397,7 +442,7 @@
     border-bottom: 1px solid #e8edf3;
   }
 
-  .signature-line {
+  .owner-stamp {
     margin-top: 20px;
   }
 
