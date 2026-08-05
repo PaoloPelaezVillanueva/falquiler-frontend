@@ -6,6 +6,7 @@ import { Alquileres } from './pages/alquileres/alquileres';
 import { Gastos } from './pages/gastos/gastos';
 import { Recibos } from './pages/recibos/recibos';
 import { RecibosServicio } from './pages/recibos-servicio/recibos-servicio';
+import { authGuard } from './core/guards/auth.guard';
 
 
 
@@ -18,27 +19,37 @@ export const routes: Routes = [
 
   {
     path: 'dashboard',
-    component: Dashboard
+    component: Dashboard,
+    canActivate: [authGuard]
    },
   {
     path: 'clientes',
-    component: Clientes
+    component: Clientes,
+    canActivate: [authGuard]
   },
   {
     path: 'alquileres',
-    component: Alquileres
+    component: Alquileres,
+    canActivate: [authGuard]
   },
   {
     path: 'gastos',
-    component: Gastos
+    component: Gastos,
+    canActivate: [authGuard]
   },
-   {
+  {
     path: 'recibos',
-   component: Recibos
+    component: Recibos,
+    canActivate: [authGuard]
   },
   {
     path: 'recibos-servicio',
-    component: RecibosServicio
+    component: RecibosServicio,
+    canActivate: [authGuard]
+  },
+  {
+    path: '**',
+    redirectTo: ''
   }
 
 

@@ -1,1 +1,26 @@
-<div class="login-page"><div class="login-card"><div class="login-icon">⌂</div><h1>Mis Alquileres</h1><p>Un lugar sencillo para anotar tus alquileres.</p><form (ngSubmit)="ingresar()"><label>Usuario</label><input type="text" class="form-control mb-3" placeholder="Tu usuario" [(ngModel)]="usuario" name="usuario"><label>Contraseña</label><input type="password" class="form-control mb-4" placeholder="Tu contraseña" [(ngModel)]="password" name="password"><button class="btn btn-primary w-100">Ingresar</button></form><small class="login-help">Usuario de prueba: flor · Contraseña: 123456</small></div></div>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-icon">⌂</div>
+    <h1>Mis Alquileres</h1>
+    <p>Acceso exclusivo para Flor.</p>
+
+    @if (error) {
+      <div class="login-error" role="alert">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="ingresar()">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" type="text" class="form-control mb-3" placeholder="Tu usuario"
+             [(ngModel)]="usuario" name="usuario" autocomplete="username" [disabled]="cargando">
+
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" class="form-control mb-4" placeholder="Tu contraseña"
+             [(ngModel)]="password" name="password" autocomplete="current-password" [disabled]="cargando">
+
+      <button class="btn btn-primary w-100" type="submit" [disabled]="cargando">
+        {{ cargando ? 'Ingresando…' : 'Ingresar' }}
+      </button>
+    </form>
+    <small class="login-help">Sistema privado de administración</small>
+  </div>
+</div>
