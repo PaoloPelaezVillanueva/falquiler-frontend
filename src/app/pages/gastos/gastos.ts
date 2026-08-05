@@ -25,7 +25,9 @@ export class Gastos implements OnInit {
   }
 
   nuevo(): Gasto {
-    return { responsable: '', categoria: '', descripcion: '', monto: 0, fecha: '' };
+    const ahora = new Date();
+    const fechaLocal = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    return { responsable: '', categoria: '', descripcion: '', monto: 0, fecha: fechaLocal };
   }
 
   listar(): void {
@@ -45,7 +47,10 @@ export class Gastos implements OnInit {
 
     const esEdicion = Boolean(this.gasto.id);
     this.guardando = true;
-    this.service.guardar(this.gasto).subscribe({
+    const operacion = esEdicion
+      ? this.service.actualizar(this.gasto.id!, this.gasto)
+      : this.service.guardar(this.gasto);
+    operacion.subscribe({
       next: () => {
         this.mensaje = esEdicion ? 'Gasto actualizado correctamente.' : 'Gasto guardado correctamente.';
         this.gasto = this.nuevo();

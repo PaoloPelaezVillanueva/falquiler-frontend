@@ -18,12 +18,15 @@
   <div class="col-xl-7">
     <section class="panel month-summary">
       <h2>Resumen de este mes</h2>
-      <p class="month-label">{{ periodoActual }}</p>
+      <p class="month-label">{{ mesActual }}</p>
       <div class="money-row">
         <div><span>Pagos recibidos</span><strong>S/. {{ recaudadoMes }}</strong></div>
-        <div><span>Gastos anotados</span><strong class="expense">S/. {{ gastosMes }}</strong></div>
+        <div><span>Gastos de {{ mesActual }}</span><strong class="expense">S/. {{ gastosMes }}</strong></div>
         <div class="balance"><span>Queda disponible</span><strong>S/. {{ balance }}</strong></div>
       </div>
+      <p *ngIf="gastosOtrosMeses > 0" class="historical-expenses">
+        Hay S/. {{ gastosOtrosMeses }} en gastos de otros meses. Puedes revisarlos en la sección Gastos.
+      </p>
       <a routerLink="/recibos" class="primary-link">+ Registrar un pago de alquiler</a>
     </section>
   </div>

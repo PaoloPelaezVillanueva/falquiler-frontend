@@ -32,6 +32,12 @@ export class GastoService {
 
   }
 
+  actualizar(id:number,gasto:Gasto):Observable<Gasto>{
+
+    return this.http.put<Gasto>(`${this.url}/${id}`,gasto);
+
+  }
+
 
 
   eliminar(id:number):Observable<void>{

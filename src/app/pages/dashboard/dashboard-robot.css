@@ -2,6 +2,16 @@
   overflow: hidden;
 }
 
+.historical-expenses {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff7e8;
+  color: #7c5a1c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .robot-guide {
   min-height: 154px;
   padding: 18px 22px 14px;
