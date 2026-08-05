@@ -3,3 +3,7 @@
 .login-icon { background: #e8f0ff; color: #2d6cdf; border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; font-size: 25px; }
 h1 { font-size: 25px; font-weight: 700; margin: 20px 0 6px; }.login-card p { color: #728097; margin-bottom: 27px; }.login-card label { display:block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #435168; }.login-help { display:block; color:#8792a3; text-align:center; margin-top:20px; font-size:11px; }
 .login-error { margin: -10px 0 18px; padding: 11px 13px; border: 1px solid #efc2b9; border-radius: 9px; background: #fff0ec; color: #9f3829; font-size: 13px; line-height: 1.4; }
+.login-loading { margin: -10px 0 18px; padding: 12px 13px; display: flex; align-items: center; gap: 10px; border: 1px solid #bee2f2; border-radius: 9px; background: #eef9fd; color: #14557a; font-size: 13px; line-height: 1.4; }
+.login-spinner { width: 18px; height: 18px; flex: 0 0 18px; border: 2px solid #b9ddea; border-top-color: #006ec1; border-radius: 50%; animation: login-spin .8s linear infinite; }
+@keyframes login-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .login-spinner { animation: none; border-top-color: #006ec1; } }

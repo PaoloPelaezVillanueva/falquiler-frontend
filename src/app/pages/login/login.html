@@ -8,6 +8,13 @@
       <div class="login-error" role="alert">{{ error }}</div>
     }
 
+    @if (cargando) {
+      <div class="login-loading" role="status">
+        <span class="login-spinner" aria-hidden="true"></span>
+        <span>{{ mensajeCarga }}</span>
+      </div>
+    }
+
     <form (ngSubmit)="ingresar()">
       <label for="usuario">Usuario</label>
       <input id="usuario" type="text" class="form-control mb-3" placeholder="Tu usuario"
@@ -18,7 +25,7 @@
              [(ngModel)]="password" name="password" autocomplete="current-password" [disabled]="cargando">
 
       <button class="btn btn-primary w-100" type="submit" [disabled]="cargando">
-        {{ cargando ? 'Ingresando…' : 'Ingresar' }}
+        {{ cargando ? 'Conectando…' : 'Ingresar' }}
       </button>
     </form>
     <small class="login-help">Sistema privado de administración</small>

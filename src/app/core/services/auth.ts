@@ -21,6 +21,10 @@ export class AuthService {
     );
   }
 
+  despertar(): Observable<{ estado: string }> {
+    return this.http.get<{ estado: string }>(`${this.url}/health`);
+  }
+
   token(): string | null {
     return sessionStorage.getItem(AuthService.TOKEN_KEY);
   }
