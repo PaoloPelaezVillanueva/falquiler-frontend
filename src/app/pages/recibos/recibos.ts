@@ -166,10 +166,10 @@ export class Recibos implements OnInit {
     const firma = ventana.document.querySelector('.signature');
     if (firma) {
       firma.className = 'owner-stamp';
-      firma.innerHTML = '<span class="stamp-flower">✿</span><strong>FLOR</strong><small>RESPONSABLE</small><span class="stamp-brand">MIS ALQUILERES</span>';
+      firma.innerHTML = '<span class="stamp-flower">✿</span><strong class="stamp-owner">MARÍA FLOR<br>MONTENEGRO<br>SANTA CRUZ</strong><small>RESPONSABLE</small><span class="stamp-brand">MIS ALQUILERES</span>';
     }
     ventana.document.head.insertAdjacentHTML('beforeend', `<style>
-      .owner-stamp{position:relative;width:112px;height:112px;flex:0 0 112px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px double #006ec1;border-radius:50%;color:#004481;background:radial-gradient(circle,#fff 54%,#edf8fc 55%);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #86d1ec;transform:rotate(-4deg);letter-spacing:.04em}.owner-stamp:before,.owner-stamp:after{content:'•';position:absolute;top:44px;color:#00a9e0;font-size:18px}.owner-stamp:before{left:10px}.owner-stamp:after{right:10px}.stamp-flower{color:#00a9e0;font-size:18px;line-height:1}.owner-stamp strong{margin:2px 0;font-size:20px;line-height:1}.owner-stamp small,.stamp-brand{font-size:8px;font-weight:800;line-height:1.3}.stamp-brand{margin-top:3px;color:#0077b7}
+      .owner-stamp{position:relative;width:126px;height:126px;flex:0 0 126px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px double #006ec1;border-radius:50%;color:#004481;background:radial-gradient(circle,#fff 54%,#edf8fc 55%);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #86d1ec;transform:rotate(-4deg);letter-spacing:.04em}.owner-stamp:before,.owner-stamp:after{content:'•';position:absolute;top:51px;color:#00a9e0;font-size:18px}.owner-stamp:before{left:10px}.owner-stamp:after{right:10px}.stamp-flower{color:#00a9e0;font-size:17px;line-height:1}.owner-stamp .stamp-owner{margin:2px 0;font-size:10px;line-height:1.15;text-align:center;letter-spacing:.02em}.owner-stamp small,.stamp-brand{font-size:8px;font-weight:800;line-height:1.3}.stamp-brand{margin-top:3px;color:#0077b7}
     </style>`);
     ventana.document.close();
   }
