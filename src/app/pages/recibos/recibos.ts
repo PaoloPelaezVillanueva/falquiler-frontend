@@ -109,7 +109,15 @@ export class Recibos implements OnInit {
 
   eliminar(recibo: ReciboCliente): void {
     if (recibo.id && confirm(`¿Eliminar el recibo ${recibo.numeroRecibo}?`)) {
-      this.service.eliminar(recibo.id).subscribe(() => this.listar());
+      this.mensaje = '';
+      this.error = '';
+      this.service.eliminar(recibo.id).subscribe({
+        next: () => {
+          this.mensaje = 'Recibo eliminado correctamente.';
+          this.listar();
+        },
+        error: () => this.error = 'No se pudo eliminar el recibo. Inténtalo nuevamente.'
+      });
     }
   }
 

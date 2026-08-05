@@ -25,7 +25,13 @@ body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, B
 .status { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #dff7e8; color: #168447; }
 .count-pill { display: inline-grid; place-items: center; min-width: 25px; height: 25px; padding: 0 7px; border-radius: 99px; background: #e9f0ff; color: #2d6cdf; font-size: 13px; margin-left: 6px; }
 .generated-number { background: #f0f5f4; color: #677b82; font-weight: 600; cursor: not-allowed; }
-.alert-success { background:#e0f3eb; color:#216c54; border:1px solid #bfe6d4; border-radius:9px; padding:12px 16px; font-weight:700; margin-bottom:16px; }
-.alert-error { background:#f9e6df; color:#9d4d40; border:1px solid #f1c9bf; border-radius:9px; padding:12px 16px; font-weight:700; margin-bottom:16px; }
+.alert-success,.alert-error { position:fixed; top:84px; right:24px; z-index:3000; width:min(390px,calc(100vw - 32px)); border-radius:11px; padding:13px 17px; font-weight:700; box-shadow:0 12px 32px rgba(7,33,70,.17); animation:notice-in .25s ease-out,notice-out .35s ease-in 5.5s forwards; }
+.alert-success { background:#e0f3eb; color:#216c54; border:1px solid #bfe6d4; }
+.alert-success::before { content:'✓'; margin-right:9px; }
+.alert-error { background:#fff0ec; color:#9d4033; border:1px solid #efc3b8; }
+.alert-error::before { content:'!'; display:inline-grid; place-items:center; width:20px; height:20px; margin-right:9px; border-radius:50%; background:#c55b4b; color:#fff; font-size:13px; }
+@keyframes notice-in { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes notice-out { to { opacity:0; visibility:hidden; transform:translateY(-8px); } }
+@media(max-width:720px){.alert-success,.alert-error{top:16px;right:16px;font-size:14px;}}
 .table-actions { display:flex; gap:8px; }.action-button { min-width:38px; min-height:36px; border:0; border-radius:7px; font-size:17px; }.edit-button { background:#e0f1f0; color:#146c7e; }.delete-button { background:#f9e6df; color:#af594c; }
 @media (max-width: 720px) { body { font-size: 16px; } .page-heading { margin-bottom:16px; }.page-heading h1 { font-size: 25px; } .page-heading p { font-size: 15px; } .with-action { align-items:flex-start; flex-direction:column; gap:8px; } .panel { border-radius:10px; } .panel-title { font-size:18px; padding:17px; } .form-control,.form-select { min-height:52px; font-size:17px; } .btn-primary { min-height:54px; font-size:18px; width:100%; } .p-4 { padding:17px!important; } .data-table { min-width:570px; } .data-table td,.data-table thead th { padding:13px 14px; } .fill-panel { min-height:220px; } .section-note { font-size:13px; padding:7px 11px; } .table-actions { gap:6px; }.action-button { min-width:42px; min-height:42px; } }
