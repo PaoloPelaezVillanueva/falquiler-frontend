@@ -29,8 +29,16 @@ export class Recibos implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.listar();
-    this.clientesService.listar().subscribe(clientes => this.clientes = clientes);
+    this.clientesService.listar().subscribe({
+      next: clientes => {
+        this.clientes = clientes;
+        this.listar();
+      },
+      error: () => {
+        this.error = 'No se pudo cargar la lista de inquilinos.';
+        this.listar();
+      }
+    });
   }
 
   nuevo(): ReciboCliente {
@@ -45,7 +53,9 @@ export class Recibos implements OnInit {
   }
 
   listar(): void {
-    this.service.listar().subscribe(recibos => this.recibos = recibos);
+    this.service.listar().subscribe(recibos => {
+      this.recibos = recibos.map(recibo => this.completarCliente(recibo));
+    });
   }
 
   get visibles(): ReciboCliente[] {
@@ -66,14 +76,24 @@ export class Recibos implements OnInit {
       return;
     }
 
+    const clienteSeleccionado = this.clientes.find(cliente => cliente.id === this.recibo.cliente.id);
+    if (!clienteSeleccionado) {
+      this.error = 'No se pudo reconocer al inquilino. Selecciónalo nuevamente.';
+      return;
+    }
+
     this.guardando = true;
     this.service.guardar(this.recibo).subscribe({
       next: recibo => {
-        this.recibos = [recibo, ...this.recibos];
+        const reciboCompleto: ReciboCliente = {
+          ...recibo,
+          cliente: { ...clienteSeleccionado, ...recibo.cliente }
+        };
+        this.recibos = [reciboCompleto, ...this.recibos];
         this.mensaje = `✓ Pago guardado. Recibo ${recibo.numeroRecibo} generado.`;
         this.recibo = this.nuevo();
         this.guardando = false;
-        this.verRecibo(recibo);
+        this.verRecibo(reciboCompleto);
         setTimeout(() => this.mensaje = '', 5000);
       },
       error: () => {
@@ -127,7 +147,7 @@ export class Recibos implements OnInit {
       return;
     }
 
-    const nombre = this.escapar(recibo.cliente.nombre || `Persona #${recibo.cliente.id}`);
+    const nombre = this.escapar(recibo.cliente.nombre || 'Nombre no disponible');
     const telefono = this.escapar(recibo.cliente.telefono || 'No registrado');
     const codigo = this.escapar(recibo.numeroRecibo || 'Pendiente');
     const periodo = this.escapar(this.periodoLegible(recibo.periodo));
@@ -146,5 +166,12 @@ export class Recibos implements OnInit {
     return valor.replace(/[&<>'"]/g, caracter => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
     })[caracter] || caracter);
+  }
+
+  private completarCliente(recibo: ReciboCliente): ReciboCliente {
+    const cliente = this.clientes.find(item => item.id === recibo.cliente.id);
+    return cliente
+      ? { ...recibo, cliente: { ...cliente, ...recibo.cliente } }
+      : recibo;
   }
 }

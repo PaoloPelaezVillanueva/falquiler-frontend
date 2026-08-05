@@ -63,7 +63,7 @@
         <tr *ngFor="let r of visibles">
           <td><span class="receipt-code">{{ r.numeroRecibo }}</span></td>
           <td>
-            <strong>{{ r.cliente.nombre || ('Persona #' + r.cliente.id) }}</strong>
+            <strong>{{ r.cliente.nombre || 'Nombre no disponible' }}</strong>
             <small *ngIf="r.cliente.telefono" class="client-phone">{{ r.cliente.telefono }}</small>
           </td>
           <td>{{ periodoLegible(r.periodo) }}</td>
@@ -120,7 +120,7 @@
         </div>
 
         <div class="receipt-details">
-          <div><small>Recibí de</small><strong>{{ r.cliente.nombre || ('Persona #' + r.cliente.id) }}</strong></div>
+          <div><small>Recibí de</small><strong>{{ r.cliente.nombre || 'Nombre no disponible' }}</strong></div>
           <div><small>Teléfono</small><strong>{{ r.cliente.telefono || 'No registrado' }}</strong></div>
           <div><small>Mes pagado</small><strong>{{ periodoLegible(r.periodo) }}</strong></div>
           <div><small>Fecha de pago</small><strong>{{ fechaLegible(r.fecha) }}</strong></div>
