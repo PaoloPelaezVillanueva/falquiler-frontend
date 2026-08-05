@@ -1,0 +1,31 @@
+ :host { display: block; min-height: 100vh; }
+.app-shell { min-height: 100vh; display: flex; background: #f6f8fc; }
+.sidebar { width: 235px; min-height: 100vh; background: linear-gradient(180deg,#072146,#004481); color: #fff; padding: 24px 14px; display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; }
+.brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.2; padding: 0 10px 29px; }
+.brand-icon { font-size: 29px; }
+.sidebar nav { display: grid; gap: 7px; }
+.sidebar nav a, .logout { color: #dfe8fb; text-decoration: none; border: 0; background: transparent; border-radius: 8px; padding: 13px 14px; font-size: 16px; display: flex; gap: 13px; align-items: center; text-align: left; cursor: pointer; }
+.sidebar nav a:hover, .sidebar nav a.active { color: #fff; background: #006ec1; }
+.logout { margin-top: auto; width: 100%; }
+.main-content { margin-left: 235px; width: calc(100% - 235px); }
+.topbar { height: 64px; background: #fff; border-bottom: 1px solid #e5eaf2; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+.menu-button { border: 0; background: transparent; color: #415168; font-size: 20px; }
+.profile { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #25354c; }
+.profile small { display: block; color: #7c899b; margin-top: 2px; }
+.profile-dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fde2cf; color: #784d30; font-weight: 700; }
+.page-content { padding: 28px; width: 100%; }
+@media (max-width: 720px) {
+  .app-shell { display:block; padding-bottom:82px; }
+  .sidebar { z-index:20; width:100%; min-height:70px; height:70px; padding:7px 5px; position:fixed; inset:auto 0 0; flex-direction:row; background:#072146; box-shadow:0 -4px 18px rgba(7,33,70,.18); }
+  .sidebar .brand, .logout { display:none; }
+  .sidebar nav { display:flex; width:100%; justify-content:space-around; gap:0; }
+  .sidebar nav a { flex:1; justify-content:center; flex-direction:column; gap:2px; padding:5px 2px; font-size:18px; border-radius:8px; color:#dceeff; }
+  .sidebar nav a span { display:block; font-size:10px; line-height:12px; max-width:62px; text-align:center; white-space:normal; }
+  .sidebar nav a.active { background:transparent; color:#fff; }
+  .sidebar nav a.active::after { content:''; width:4px; height:4px; border-radius:50%; background:#00a9e0; }
+  .main-content { margin-left:0; width:100%; }
+  .page-content { padding:16px 12px; }
+  .topbar { height:58px; padding:0 14px; }
+  .menu-button { display:none; }
+  .profile { font-size:12px; }.profile-dot { width:34px; height:34px; }
+}

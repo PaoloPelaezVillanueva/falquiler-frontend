@@ -1,0 +1,147 @@
+<div class="page-heading with-action">
+  <div>
+    <h1>Pagos de alquiler</h1>
+    <p>Solo selecciona quién pagó, el mes y el monto.</p>
+  </div>
+  <span class="section-note success-note">✿ Recibos</span>
+</div>
+
+<div *ngIf="mensaje" class="alert-success">{{ mensaje }}</div>
+<div *ngIf="error" class="alert-error">{{ error }}</div>
+
+<section class="panel form-panel mb-4">
+  <h2 class="panel-title">Registrar pago</h2>
+  <div class="p-4">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Inquilino</label>
+        <select class="form-select" [(ngModel)]="recibo.cliente.id" [disabled]="guardando">
+          <option [ngValue]="0">Seleccione</option>
+          <option *ngFor="let c of clientes" [ngValue]="c.id">{{ c.nombre }} · {{ c.telefono }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Mes que pagó</label>
+        <input class="form-control" type="month" [(ngModel)]="recibo.periodo" [disabled]="guardando">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Monto S/.</label>
+        <input class="form-control" type="number" min="0" step="0.01" [(ngModel)]="recibo.monto" [disabled]="guardando">
+      </div>
+      <div class="col-md-2 d-grid">
+        <label class="form-label">&nbsp;</label>
+        <button class="btn btn-primary" (click)="guardar()" [disabled]="guardando">
+          {{ guardando ? 'Guardando…' : 'Guardar pago' }}
+        </button>
+      </div>
+    </div>
+    <p class="mt-3 mb-0 text-muted">La fecha y el número de recibo se registran automáticamente.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading-row">
+    <h2 class="panel-title border-0">Recibos registrados <span class="count-pill">{{ visibles.length }}</span></h2>
+    <div class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input class="form-control" placeholder="Buscar cliente, teléfono, mes o recibo" [(ngModel)]="busqueda">
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table data-table receipts-table">
+      <thead>
+        <tr>
+          <th>Recibo</th>
+          <th>Cliente</th>
+          <th>Mes pagado</th>
+          <th>Monto</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of visibles">
+          <td><span class="receipt-code">{{ r.numeroRecibo }}</span></td>
+          <td>
+            <strong>{{ r.cliente.nombre || ('Persona #' + r.cliente.id) }}</strong>
+            <small *ngIf="r.cliente.telefono" class="client-phone">{{ r.cliente.telefono }}</small>
+          </td>
+          <td>{{ periodoLegible(r.periodo) }}</td>
+          <td class="amount-cell">S/ {{ montoLegible(r.monto) }}</td>
+          <td>{{ fechaLegible(r.fecha) }}</td>
+          <td>
+            <div class="table-actions">
+              <button class="receipt-view-button" (click)="verRecibo(r)">
+                <span aria-hidden="true">▣</span> Ver recibo
+              </button>
+              <button class="action-button delete-button" (click)="eliminar(r)" aria-label="Eliminar recibo">×</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="visibles.length === 0">
+          <td colspan="6" class="empty-row text-center">Aún no hay recibos. Aquí aparecerán cuando registres un pago.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div *ngIf="reciboSeleccionado as r" class="receipt-backdrop" (click)="cerrarRecibo()">
+  <section class="receipt-dialog" role="dialog" aria-modal="true" aria-labelledby="receipt-title" (click)="$event.stopPropagation()">
+    <div class="dialog-heading">
+      <div>
+        <strong id="receipt-title">Recibo electrónico</strong>
+        <small>Vista previa antes de imprimir</small>
+      </div>
+      <button class="dialog-close" (click)="cerrarRecibo()" aria-label="Cerrar recibo">×</button>
+    </div>
+
+    <article class="receipt-paper">
+      <div class="receipt-accent"></div>
+      <div class="receipt-content">
+        <header class="receipt-header">
+          <div class="receipt-brand">
+            <span class="brand-mark">MA</span>
+            <div>
+              <h2>Mis Alquileres</h2>
+              <p>Recibo electrónico de alquiler</p>
+            </div>
+          </div>
+          <div class="receipt-number">
+            <small>N.º DE RECIBO</small>
+            <strong>{{ r.numeroRecibo }}</strong>
+            <span>{{ r.estado || 'Pagado' }}</span>
+          </div>
+        </header>
+
+        <div class="receipt-amount">
+          <small>Monto recibido</small>
+          <strong>S/ {{ montoLegible(r.monto) }}</strong>
+        </div>
+
+        <div class="receipt-details">
+          <div><small>Recibí de</small><strong>{{ r.cliente.nombre || ('Persona #' + r.cliente.id) }}</strong></div>
+          <div><small>Teléfono</small><strong>{{ r.cliente.telefono || 'No registrado' }}</strong></div>
+          <div><small>Mes pagado</small><strong>{{ periodoLegible(r.periodo) }}</strong></div>
+          <div><small>Fecha de pago</small><strong>{{ fechaLegible(r.fecha) }}</strong></div>
+          <div><small>Concepto</small><strong>{{ r.concepto || 'Alquiler mensual' }}</strong></div>
+          <div><small>Estado</small><strong class="paid-text">✓ {{ r.estado || 'Pagado' }}</strong></div>
+        </div>
+
+        <p class="receipt-note">Este recibo confirma el pago correspondiente al periodo indicado. Consérvalo como constancia.</p>
+
+        <footer class="receipt-footer">
+          <div class="signature-line">Firma de la responsable</div>
+          <p>Documento generado por<br><strong>Mis Alquileres</strong></p>
+        </footer>
+      </div>
+    </article>
+
+    <div class="dialog-actions">
+      <button class="btn-secondary-receipt" (click)="cerrarRecibo()">Cerrar</button>
+      <button class="btn-print-receipt" (click)="imprimir(r)">
+        <span aria-hidden="true">⎙</span> Imprimir o guardar PDF
+      </button>
+    </div>
+  </section>
+</div>

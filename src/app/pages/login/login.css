@@ -1,0 +1,4 @@
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg,#eff4ff,#f8fafc); }
+.login-card { width: min(100%,390px); padding: 38px; background: #fff; border: 1px solid #e4eaf2; border-radius: 16px; box-shadow: 0 15px 35px rgba(35,61,105,.1); }
+.login-icon { background: #e8f0ff; color: #2d6cdf; border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; font-size: 25px; }
+h1 { font-size: 25px; font-weight: 700; margin: 20px 0 6px; }.login-card p { color: #728097; margin-bottom: 27px; }.login-card label { display:block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #435168; }.login-help { display:block; color:#8792a3; text-align:center; margin-top:20px; font-size:11px; }
