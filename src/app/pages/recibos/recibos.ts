@@ -87,7 +87,11 @@ export class Recibos implements OnInit {
       next: recibo => {
         const reciboCompleto: ReciboCliente = {
           ...recibo,
-          cliente: { ...clienteSeleccionado, ...recibo.cliente }
+          cliente: {
+            ...recibo.cliente,
+            ...clienteSeleccionado,
+            id: clienteSeleccionado.id!
+          }
         };
         this.recibos = [reciboCompleto, ...this.recibos];
         this.mensaje = `✓ Pago guardado. Recibo ${recibo.numeroRecibo} generado.`;
@@ -171,7 +175,14 @@ export class Recibos implements OnInit {
   private completarCliente(recibo: ReciboCliente): ReciboCliente {
     const cliente = this.clientes.find(item => item.id === recibo.cliente.id);
     return cliente
-      ? { ...recibo, cliente: { ...cliente, ...recibo.cliente } }
+      ? {
+          ...recibo,
+          cliente: {
+            ...recibo.cliente,
+            ...cliente,
+            id: cliente.id!
+          }
+        }
       : recibo;
   }
 }
