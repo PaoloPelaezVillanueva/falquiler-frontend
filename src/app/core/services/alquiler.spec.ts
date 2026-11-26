@@ -1,13 +1,15 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
-import { Alquiler } from './alquiler';
+import { AlquilerService } from './alquiler';
 
-describe('Alquiler', () => {
-  let service: Alquiler;
+describe('AlquilerService', () => {
+  let service: AlquilerService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Alquiler);
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    service = TestBed.inject(AlquilerService);
   });
 
   it('should be created', () => {
